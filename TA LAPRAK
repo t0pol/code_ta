@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    const int ruangan = 2;
+    const int tipeBuku = 4;
+
+    int buku[ruangan][tipeBuku];
+    int totalBuku[tipeBuku] = {0};
+
+    for (int i = 0; i < ruangan; i++) {
+        cout << "Masukkan data jumlah buku untuk Ruangan " << i + 1 << ":" << endl;
+        for (int j = 0; j < tipeBuku; j++) {
+            cout << "Jenis buku " << j + 1 << ": ";
+            cin >> buku[i][j];
+        }
+        cout << endl;
+    }
+
+    for (int j = 0; j < tipeBuku; j++) {
+        for (int i = 0; i < ruangan; i++) {
+            totalBuku[j] += buku[i][j];
+        }
+    }
+
+    cout << "Total jumlah buku di perpustakaan berdasarkan jenis:" << endl;
+    for (int j = 0; j < tipeBuku; j++) {
+        cout << "Jenis buku " << j + 1 << ": " << totalBuku[j] << " buku" << endl;
+    }
+
+    return 0;
+}
